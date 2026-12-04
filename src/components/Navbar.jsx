@@ -2,9 +2,13 @@ import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
 
 const links = [
-  { to: "/", label: "Home", end: true },
-  { to: "/aggregate", label: "Aggregate calculator" },
-  { to: "/subjects", label: "Subject combination checker" },
+  { to: "/", label: "Home", compactLabel: "Home", end: true },
+  { to: "/aggregate", label: "Aggregate calculator", compactLabel: "Aggregate" },
+  {
+    to: "/subjects",
+    label: "Subject combination checker",
+    compactLabel: "Subjects",
+  },
 ];
 
 function Navbar() {
@@ -20,14 +24,18 @@ function Navbar() {
           <span>JAMB TOOL BOX</span>
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
-          {links.map(({ to, label, end }) => (
+          {links.map(({ to, label, compactLabel, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
+              aria-label={label}
               className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
             >
-              {label}
+              <span className="nav-label-full">{label}</span>
+              <span className="nav-label-compact" aria-hidden="true">
+                {compactLabel}
+              </span>
             </NavLink>
           ))}
         </nav>
